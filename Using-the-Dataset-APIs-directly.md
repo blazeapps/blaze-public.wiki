@@ -84,3 +84,22 @@ Body:
 ```
   
 Response: [JSON] Full updated row, including computed columns.  
+  
+## Delete
+  
+`POST <base>/datasets/<dataset id>/delete`
+
+Body:  
+```
+{
+  "query": <same filter format as for select API>
+  "cascadeDeleteOptions": ("None", "Required", "All") - default: "None"
+  "ignoreResult": <whether to not return the deleted rows>
+}
+```
+  
+**cascadeDeleteOptions**:  
+* `Required` - Delete the links to the original rows that are required.  
+* `All` - Delete all the links to the original rows, whether required or not.  
+  
+Response: [JSON] Deleted rows (if `ignoreResult` is false).  
